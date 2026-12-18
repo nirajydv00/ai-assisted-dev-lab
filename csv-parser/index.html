@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090d1c">
+    <meta
+      name="description"
+      content="An interactive analysis of 103 student survey responses about technology, lifestyle, and preferences."
+    >
+    <title>Class Survey | Student Trends Dashboard</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+    <script src="./dashboard.js" defer></script>
+  </head>
+  <body>
+    <svg class="icon-library" aria-hidden="true" focusable="false">
+      <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></symbol>
+      <symbol id="icon-spark" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></symbol>
+      <symbol id="icon-code" viewBox="0 0 24 24"><path d="m8 17-5-5 5-5"/><path d="m16 7 5 5-5 5"/><path d="m14 4-4 16"/></symbol>
+      <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M20.8 8.6c0 4.5-8.8 10-8.8 10s-8.8-5.5-8.8-10a4.6 4.6 0 0 1 8.8-1.8 4.6 4.6 0 0 1 8.8 1.8Z"/></symbol>
+      <symbol id="icon-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4"/></symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="icon-lightbulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M8 14.5a7 7 0 1 1 8 0c-.8.6-1 1.1-1 2.5h-6c0-1.4-.2-1.9-1-2.5Z"/></symbol>
+      <symbol id="icon-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16M15 10v10"/></symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></symbol>
+      <symbol id="icon-filter" viewBox="0 0 24 24"><path d="M4 7h16M7 12h10m-7 5h4"/><circle cx="9" cy="7" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="12" cy="17" r="1.5"/></symbol>
+      <symbol id="icon-alert" viewBox="0 0 24 24"><path d="m10.3 4.3-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-2.7l-8-14a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/></symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    </svg>
+
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#overview" aria-label="Class survey dashboard home">
+          <span class="brand-mark"><span></span><span></span><span></span></span>
+          <span class="brand-copy"><strong>class<span>pulse</span></strong><small>STUDENT INSIGHTS</small></span>
+        </a>
+
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="side-nav" aria-label="Dashboard sections">
+          <a class="nav-link active" href="#overview"><svg><use href="#icon-grid"/></svg><span>Overview</span></a>
+          <a class="nav-link" href="#ai-technology"><svg><use href="#icon-spark"/></svg><span>AI &amp; Technology</span></a>
+          <a class="nav-link" href="#programming-skills"><svg><use href="#icon-code"/></svg><span>Programming Skills</span></a>
+          <a class="nav-link" href="#student-preferences"><svg><use href="#icon-heart"/></svg><span>Student Preferences</span></a>
+          <a class="nav-link" href="#sports-entertainment"><svg><use href="#icon-trophy"/></svg><span>Sports &amp; Entertainment</span></a>
+          <a class="nav-link" href="#lifestyle-analysis"><svg><use href="#icon-clock"/></svg><span>Lifestyle Analysis</span></a>
+          <a class="nav-link" href="#smart-insights"><svg><use href="#icon-lightbulb"/></svg><span>Smart Insights</span><span class="nav-dot"></span></a>
+          <a class="nav-link" href="#data-explorer"><svg><use href="#icon-table"/></svg><span>Data Explorer</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="dataset-card">
+            <span class="dataset-icon"><svg><use href="#icon-table"/></svg></span>
+            <span><strong>Class survey.csv</strong><small id="sidebar-data-count">Loading dataset</small></span>
+            <span class="live-dot" aria-label="Local dataset"></span>
+          </div>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode">
+            <svg class="theme-icon-dark"><use href="#icon-moon"/></svg>
+            <svg class="theme-icon-light"><use href="#icon-sun"/></svg>
+            <span class="theme-label">Light appearance</span>
+            <span class="toggle-track"><span></span></span>
+          </button>
+          <p class="sidebar-footnote">Survey responses · 2026</p>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Open navigation" aria-expanded="false">
+            <svg><use href="#icon-menu"/></svg>
+          </button>
+          <div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-separator">/</span><strong>Class survey</strong></div>
+          <div class="topbar-actions">
+            <span class="dataset-status"><span class="live-dot"></span><span id="dataset-status">Loading data</span></span>
+            <button class="icon-button mobile-theme-toggle" id="mobile-theme-toggle" type="button" aria-label="Toggle color theme">
+              <svg class="theme-icon-dark"><use href="#icon-moon"/></svg>
+              <svg class="theme-icon-light"><use href="#icon-sun"/></svg>
+            </button>
+            <div class="avatar" aria-label="Anonymous student survey">CS</div>
+          </div>
+        </header>
+
+        <div class="content-wrap">
+          <section class="page-heading" aria-labelledby="page-title">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> CLASS SURVEY · 2026</div>
+              <h1 id="page-title">Student lifestyle <span>&amp; tech trends</span></h1>
+              <p class="page-subtitle">A closer look at how your class learns, lives, and unwinds.</p>
+            </div>
+            <div class="heading-meta"><span class="meta-icon"><svg><use href="#icon-spark"/></svg></span><span><strong>Live analysis</strong><small>Calculated from survey responses</small></span></div>
+          </section>
+
+          <section class="filter-bar" aria-label="Dashboard filters">
+            <div class="filter-title"><span class="filter-icon"><svg><use href="#icon-filter"/></svg></span><span><strong>Explore data</strong><small id="filter-summary">All responses</small></span></div>
+            <label class="filter-field"><span>SECTION</span>
+              <select id="section-filter" aria-label="Filter by survey section"><option value="">All sections</option></select>
+            </label>
+            <label class="filter-field category-field"><span>CATEGORY</span>
+              <select id="category-filter" aria-label="Choose a category to filter"></select>
+            </label>
+            <label class="filter-field answer-field"><span>ANSWER</span>
+              <select id="answer-filter" aria-label="Filter by category answer" disabled><option value="">All answers</option></select>
+            </label>
+            <button class="reset-button" id="reset-filters" type="button">Reset filters</button>
+          </section>
+
+          <div class="data-error" id="data-error" role="alert" hidden></div>
+          <div class="loading-banner" id="loading-banner" role="status">Loading the original survey CSV…</div>
+          <div id="dashboard" hidden>
+            <section id="overview" class="dashboard-section">
+              <div class="section-heading">
+                <div><span class="section-kicker">AT A GLANCE</span><h2>Class snapshot</h2></div>
+                <span class="section-note" id="overview-note">All 103 responses</span>
+              </div>
+              <div class="stat-grid">
+                <article class="stat-card stat-card-primary">
+                  <div class="stat-top"><span class="stat-label">Total respondents</span><span class="stat-icon purple"><svg><use href="#icon-grid"/></svg></span></div>
+                  <div class="stat-value" id="stat-respondents">—</div><div class="stat-foot"><span class="stat-accent" id="stat-sections">—</span> sections represented in this view</div>
+                  <span class="stat-orb"></span>
+                </article>
+                <article class="stat-card">
+                  <div class="stat-top"><span class="stat-label">AI adoption</span><span class="stat-icon blue"><svg><use href="#icon-spark"/></svg></span></div>
+                  <div class="stat-value" id="stat-ai">—</div><div class="stat-foot"><span class="stat-accent" id="stat-ai-count">—</span> use AI at least sometimes</div>
+                  <div class="mini-progress"><span id="ai-progress"></span></div>
+                </article>
+                <article class="stat-card">
+                  <div class="stat-top"><span class="stat-label">Python comfort</span><span class="stat-icon teal"><svg><use href="#icon-code"/></svg></span></div>
+                  <div class="stat-value" id="stat-python">—<small>/ 5</small></div><div class="stat-foot">Self-reported average · 1 to 5</div>
+                  <div class="mini-progress"><span id="python-progress"></span></div>
+                </article>
+                <article class="stat-card">
+                  <div class="stat-top"><span class="stat-label">Git familiarity</span><span class="stat-icon indigo"><svg><use href="#icon-code"/></svg></span></div>
+                  <div class="stat-value" id="stat-git">—<small>/ 5</small></div><div class="stat-foot">Self-reported average · 1 to 5</div>
+                  <div class="mini-progress"><span id="git-progress"></span></div>
+                </article>
+                <article class="stat-card">
+                  <div class="stat-top"><span class="stat-label">Daily screen time</span><span class="stat-icon amber"><svg><use href="#icon-clock"/></svg></span></div>
+                  <div class="stat-value" id="stat-screen">—<small>h</small></div><div class="stat-foot" id="stat-screen-count">Average per day</div>
+                </article>
+                <article class="stat-card">
+                  <div class="stat-top"><span class="stat-label">Sleep last night</span><span class="stat-icon pink"><svg><use href="#icon-moon"/></svg></span></div>
+                  <div class="stat-value" id="stat-sleep">—<small>h</small></div><div class="stat-foot" id="stat-sleep-count">Average self-reported</div>
+                </article>
+              </div>
+              <div class="overview-grid">
+                <article class="panel chart-panel" id="ai-technology">
+                  <div class="panel-heading"><div><span class="panel-kicker">AI &amp; TECHNOLOGY</span><h3>AI coding adoption</h3></div><span class="chart-badge" id="ai-chart-badge">—</span></div>
+                  <p class="panel-description">How often students use AI tools while coding.</p>
+                  <div class="chart-container chart-container-donut"><canvas id="chart-ai" aria-label="AI coding adoption chart"></canvas></div>
+                  <div class="chart-footnote" id="ai-chart-note"></div>
+                </article>
+                <article class="panel insight-panel">
+                  <div class="panel-heading"><div><span class="panel-kicker">THE BIG PICTURE</span><h3>What stands out</h3></div><span class="sparkle-mark">✦</span></div>
+                  <div class="featured-insight"><span class="insight-number">01</span><div><strong>AI is already part of the workflow</strong><p id="overview-ai-insight">—</p></div></div>
+                  <div class="featured-insight"><span class="insight-number">02</span><div><strong>Skills are still growing</strong><p id="overview-skill-insight">—</p></div></div>
+                  <div class="featured-insight"><span class="insight-number">03</span><div><strong>One team leads the stands</strong><p id="overview-rcb-insight">—</p></div></div>
+                  <a class="text-link" href="#smart-insights">Explore all insights <span>→</span></a>
+                </article>
+              </div>
+            </section>
+
+            <section id="programming-skills" class="dashboard-section">
+              <div class="section-heading">
+                <div><span class="section-kicker">BUILDING BLOCKS</span><h2>Programming skills</h2><p class="section-description">Language choices, confidence, and version-control familiarity.</p></div>
+                <span class="section-note">Self-reported · 1–5 scale</span>
+              </div>
+              <div class="chart-grid chart-grid-two">
+                <article class="panel chart-panel">
+                  <div class="panel-heading"><div><span class="panel-kicker">LANGUAGE PREFERENCES</span><h3>What students code in</h3></div><span class="chart-badge">Free-text answers</span></div>
+                  <p class="panel-description">Mixed or uncommon answers and blanks are kept visible.</p>
+                  <div class="chart-container"><canvas id="chart-languages" aria-label="Programming language preferences chart"></canvas></div>
+                </article>
+                <article class="panel chart-panel">
+                  <div class="panel-heading"><div><span class="panel-kicker">SKILL DISTRIBUTION</span><h3>Python vs Git</h3></div><span class="chart-badge">Scale of 5</span></div>
+                  <p class="panel-description">Number of responses at each familiarity score.</p>
+                  <div class="chart-container"><canvas id="chart-skills" aria-label="Python and Git skill comparison chart"></canvas></div>
+                </article>
+              </div>
+              <div class="correlation-strip">
+                <div class="correlation-intro"><span class="correlation-icon">↗</span><div><strong>Skills tend to move together</strong><small>Correlation across complete responses</small></div></div>
+                <div class="correlation-value"><span id="corr-skills">—</span><small>Python ↔ Git</small></div>
+                <div class="correlation-divider"></div>
+                <p class="correlation-caveat">Correlation does not prove causation. This describes association, not what causes skill levels to change.</p>
+              </div>
+            </section>
+
+            <section id="student-preferences" class="dashboard-section">
+              <div class="section-heading">
+                <div><span class="section-kicker">OFF THE KEYBOARD</span><h2>Student preferences</h2><p class="section-description">Comfort drinks, forever meals, and the apps powering the playlist.</p></div>
+              </div>
+              <div class="chart-grid chart-grid-three">
+                <article class="panel chart-panel">
+                  <div class="panel-heading"><div><span class="panel-kicker">FOOD FOR LIFE</span><h3>Biryani or dosa?</h3></div></div>
+                  <div class="chart-container chart-container-donut"><canvas id="chart-food" aria-label="Food preferences chart"></canvas></div>
+                </article>
+                <article class="panel chart-panel">
+                  <div class="panel-heading"><div><span class="panel-kicker">CUP OF CHOICE</span><h3>Chai, coffee or neither</h3></div></div>
+                  <div class="chart-container chart-container-donut"><canvas id="chart-drinks" aria-label="Chai and coffee preference chart"></canvas></div>
+                </article>
+                <article class="panel chart-panel">
+                  <div class="panel-heading"><div><span class="panel-kicker">ON REPEAT</span><h3>Music platforms</h3></div><span class="chart-badge">Multi-select</span></div>
+                  <p class="panel-description">Students could name more than one app.</p>
+                  <div class="chart-container"><canvas id="chart-platforms" aria-label="Music platform usage chart"></canvas></div>
+                </article>
+              </div>
+              <p class="data-footnote"><span>ⓘ</span> Music-platform counts can exceed the number of respondents because multiple apps were allowed.</p>
+            </section>
+
+            <section id="sports-entertainment" class="dashboard-section">
+              <div class="section-heading">
+                <div><span class="section-kicker">FANDOM &amp; FAVORITES</span><h2>Sports &amp; entertainment</h2><p class="section-description">Team loyalties, favorite artists, and how fandom varies by section.</p></div>
+              </div>
+              <div class="chart-grid chart-grid-three">
+                <article class="panel chart-panel">
+                  <div class="panel-heading"><div><span class="panel-kicker">IPL SUPPORT</span><h3>Team preferences</h3></div></div>
+                  <div class="chart-container chart-container-donut"><canvas id="chart-teams" aria-label="IPL team preferences chart"></canvas></div>
+                </article>
+                <article class="panel chart-panel">
+                  <div class="panel-heading"><div><span class="panel-kicker">TOP MENTIONS</span><h3>Favorite singers</h3></div><span class="chart-badge">Top 10</span></div>
+                  <div class="chart-container chart-container-tall"><canvas id="chart-singers" aria-label="Favorite singers chart"></canvas></div>
+                </article>
+                <article class="panel chart-panel">
+                  <div class="panel-heading"><div><span class="panel-kicker">SECTION 7 · 8 · 9</span><h3>RCB popularity by section</h3></div></div>
+                  <p class="panel-description">Share of all responses in each section, including blanks.</p>
+                  <div class="chart-container"><canvas id="chart-rcb-sections" aria-label="Section-wise RCB popularity chart"></canvas></div>
+                </article>
+              </div>
+            </section>
+
+            <section id="lifestyle-analysis" class="dashboard-section">
+              <div class="section-heading">
+                <div><span class="section-kicker">DAILY RHYTHM</span><h2>Lifestyle analysis</h2><p class="section-description">A descriptive comparison of screen time and last-night sleep.</p></div>
+                <span class="section-note">Hours · self-reported</span>
+              </div>
+              <div class="lifestyle-grid">
+                <article class="panel chart-panel lifestyle-chart">
+                  <div class="panel-heading"><div><span class="panel-kicker">DAILY HOURS</span><h3>Screen time vs sleep</h3></div><span class="chart-badge">Class averages</span></div>
+                  <p class="panel-description">Averages use all numeric entries, including unusually high values.</p>
+                  <div class="chart-container chart-container-lifestyle"><canvas id="chart-lifestyle" aria-label="Average daily screen time and sleep chart"></canvas></div>
+                  <div class="chart-footnote" id="lifestyle-counts"></div>
+                </article>
+                <article class="panel correlation-card">
+                  <div class="correlation-orbit"><span class="orbit-dot"></span><span class="orbit-dot"></span><span class="orbit-dot"></span><span class="orbit-center">r</span></div>
+                  <span class="panel-kicker">CORRELATION CHECK</span>
+                  <h3>More screen time, more sleep?</h3>
+                  <div class="large-correlation" id="corr-lifestyle">—</div>
+                  <p>These two self-reported measures move together in this sample. That does not mean one causes the other.</p>
+                  <span class="correlation-sample" id="corr-lifestyle-sample">— paired responses</span>
+                </article>
+              </div>
+            </section>
+
+            <section id="smart-insights" class="dashboard-section">
+              <div class="section-heading">
+                <div><span class="section-kicker">THE TAKEAWAYS</span><h2>Smart insights</h2><p class="section-description">Highlights are calculated from the currently filtered responses.</p></div>
+                <span class="live-tag"><span class="live-dot"></span> UPDATING WITH FILTERS</span>
+              </div>
+              <div class="smart-grid" id="smart-insights-grid"></div>
+              <article class="quality-panel panel">
+                <div class="quality-header">
+                  <div class="quality-title"><span class="quality-icon"><svg><use href="#icon-alert"/></svg></span><div><span class="panel-kicker">TRANSPARENCY FIRST</span><h3>Data quality monitor</h3><p>Unusual and missing entries are surfaced as submitted—not corrected or removed.</p></div></div>
+                  <span class="quality-count" id="quality-summary">—</span>
+                </div>
+                <div class="quality-grid" id="quality-grid"></div>
+              </article>
+            </section>
+
+            <section id="data-explorer" class="dashboard-section explorer-section">
+              <div class="section-heading explorer-heading">
+                <div><span class="section-kicker">THE SOURCE DATA</span><h2>Data explorer</h2><p class="section-description">Search, sort, inspect, and export the original survey responses.</p></div>
+                <button class="download-button" id="download-csv" type="button"><svg><use href="#icon-download"/></svg> Download filtered CSV</button>
+              </div>
+              <article class="panel explorer-panel">
+                <div class="table-toolbar">
+                  <label class="table-search"><svg><use href="#icon-search"/></svg><input id="table-search" type="search" placeholder="Search any response…" autocomplete="off" aria-label="Search survey responses"></label>
+                  <span class="table-count" id="table-count">—</span>
+                </div>
+                <div class="table-scroll">
+                  <table id="survey-table">
+                    <thead id="table-head"></thead>
+                    <tbody id="table-body"></tbody>
+                  </table>
+                </div>
+                <div class="table-footer">
+                  <span id="page-summary">—</span>
+                  <div class="pagination"><button id="prev-page" type="button" aria-label="Previous page">←</button><span id="page-number">1 / 1</span><button id="next-page" type="button" aria-label="Next page">→</button></div>
+                </div>
+              </article>
+              <p class="source-note"><span class="source-dot"></span> Source: <strong>Class survey.csv</strong> · Original cell values are preserved throughout this dashboard.</p>
+            </section>
+          </div>
+          <footer class="page-footer"><span>CLASS PULSE</span><span>Made for curious minds <span class="footer-heart">♥</span></span></footer>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
